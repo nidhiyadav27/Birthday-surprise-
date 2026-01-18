@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#ffd1dc;
+  overflow-x:hidden;
+}
+.page{
+  display:none;
+  min-height:100vh;
+  padding:60px 20px;
+  text-align:center;
+}
+.active{display:block}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  background:#ff5e8a;
+  color:#fff;
+  font-size:1.1rem;
+  cursor:pointer;
+  margin:10px;
+}
+
+.box{
+  max-width:760px;
+  margin:auto;
+  background:rgba(255,255,255,.9);
+  padding:25px;
+  border-radius:20px;
+  line-height:1.7;
+  font-size:1.2rem;
+  text-align:left;
+  overflow-y:auto;
+  max-height:60vh;
+}
+
+/* 🎂 Cake */
+.cake{
+  width:120px;
+  margin:30px auto;
+  position:relative;
+}
+.candle{
+  width:10px;
+  height:35px;
+  background:#fff;
+  margin:0 auto;
+  position:relative;
+}
+.flame{
+  width:12px;
+  height:12px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-12px;
+  left:-1px;
+  animation:flicker .6s infinite;
+}
+@keyframes flicker{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+/* 🎉 Confetti */
+.confetti{
+  position:fixed;
+  width:6px;
+  height:6px;
+  top:0;
+  border-radius:50%;
+  animation:fall 2s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* 💖 Memories */
+.memories-text{
+  font-size:26px;
+  color:#ff007f;
+  margin-bottom:10px;
+  font-family:cursive;
+  animation:glow 2s infinite;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 5px #ff5e8a;}
+  50%{text-shadow:0 0 15px #ffd1dc;}
+  100%{text-shadow:0 0 5px #ff5e8a;}
+}
+
+/* Floating hearts above collage */
+.floating-hearts{
+  position:relative;
+  width:100%;
+  height:60px;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+.floating-hearts span{
+  position:absolute;
+  bottom:0;
+  font-size:22px;
+  animation:floatUp 4s infinite ease-in-out;
+  opacity:0;
+}
+.floating-hearts span:nth-child(1){left:10%;animation-delay:0s}
+.floating-hearts span:nth-child(2){left:30%;animation-delay:1s}
+.floating-hearts span:nth-child(3){left:50%;animation-delay:2s}
+.floating-hearts span:nth-child(4){left:70%;animation-delay:3s}
+.floating-hearts span:nth-child(5){left:90%;animation-delay:1.5s}
+
+@keyframes floatUp{
+  0%{transform:translateY(20px);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-40px);opacity:0}
+}
+
+.memories-img{
+  width:80%;
+  max-width:400px;
+  border-radius:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,.3);
+  display:block;
+  margin:0 auto 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Meet by Arijit Singh (Hidden YouTube embed) -->
+<div style="width:1px; height:1px; overflow:hidden; position:absolute; top:0; left:0; z-index:-1;">
+  <iframe
+    width="1"
+    height="1"
+    src="https://www.youtube.com/embed/bMzXhNXKEAk?autoplay=1&loop=1&playlist=bMzXhNXKEAk"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<!-- 🔐 Password Page -->
+<div class="page active" id="p0">
+  <h1>🔐 A small lock</h1>
+  <input id="pass" type="password" placeholder="Enter password">
+  <br><br>
+  <button onclick="checkPass()">Unlock 💖</button>
+</div>
+
+<!-- ▶️ Start -->
+<div class="page" id="startPage">
+  <h1>🎉 Start the Surprise</h1>
+  <button onclick="startSurprise()">Start 💫</button>
+</div>
+
+<!-- ⏳ Countdown -->
+<div class="page" id="p1">
+  <h1>Hey you 👀</h1>
+  <div id="countdown" style="font-size:1.5rem;margin:20px"></div>
+  <button onclick="show(2)">Yes 😍</button>
+</div>
+
+<!-- 🎂 Cake Page -->
+<div class="page" id="p2">
+  <h1>🎂 Happy Birthday</h1>
+  <div class="cake">
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+  <p>Make a wish 🤍</p>
+  <button onclick="blow()">Blow Candle 🕯️</button>
+</div>
+
+<!-- 🖼️ Memories Page -->
+<div class="page" id="p3">
+  <h1 class="memories-text">
+    Happy Birthday Buggu 💌🧿🤞✨💐🎊🕊️
+  </h1>
+
+  <div class="floating-hearts">
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💗</span>
+    <span>💕</span>
+    <span>🧿</span>
+  </div>
+
+  <!-- collage image from online link -->
+  <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=600&q=80" class="memories-img">
+
+  <button onclick="show(7)">Next ❤️</button>
+</div>
+
+<!-- ❤️ Love Page -->
+<div class="page" id="p7">
+  <h1>❤️ Love You</h1>
+  <div class="box">
+    <p>Happy Birthday, my love! 🎂✨</p>
+    <p>I hope this new chapter of your life brings peace, warmth, and memories that feel like home. I wish you get everything you’ve ever dreamed of, and more. On your special day, I just want to remind you how truly wonderful, kind, and amazing you are. 🌟</p>
+    <p>Your strength, your pure soul, and your gentle heart inspire everyone around you — never forget how precious you are. May this year be filled with success, happiness, love, growth, and endless smiles. Keep shining brighter with every passing day. 🌸</p>
+    <p>Today isn’t just about the day you were born — it’s about the way you quietly changed my world without even trying. I don’t know how to explain what you mean to me in simple words, because what I feel for you lives deeper than language.</p>
+    <p>You are my comfort without trying, my peace without effort, my home without walls. Being with you feels like resting, like breathing easier, like knowing I belong somewhere without ever asking why.</p>
+    <p>You are not just someone I love — you are someone my heart recognizes, someone my soul feels safe with. On the days you feel strong, I admire you. On the days you feel tired or unsure, I choose you even more. You never have to pretend with me, never have to be perfect, never have to hide the parts of you that you think are too much.</p>
+    <p>If life ever feels heavy, if the world makes you doubt yourself, remember that there is someone who believes in you quietly and completely. Someone who will walk at your pace, stand beside you in every season, and hold your hand even when the road feels uncertain.</p>
+    <p>I love you in your calm and in your chaos, in your smiles and in your saddest moments. I don’t love you loudly for the world to see — I love you in the ways that last: in patience, in presence, in staying. You are mine in the most sincere way, and I am yours in the ways that matter most.</p>
+    <p>So today, on your birthday, I don’t just wish you happiness — I wish you peace. I wish you softness. I wish you a life where you always know how deeply loved and special you are to me.</p>
+    <p>Happy Birthday, my heart. Thank you for being you. Thank you for being mine. I love you — quietly, deeply, endlessly. ❤️</p>
+  </div>
+  <button onclick="show(8)">Next ✨</button>
+</div>
+
+<!-- 🤍 End Page -->
+<div class="page" id="p8">
+  <h1>🤍 Thank You</h1>
+  <div class="box">
+    <p>Thank you for being the most beautiful part of my life.</p>
+    <p>Every moment with you is a treasure, every smile of yours is a gift.</p>
+    <p>No words can capture how much you mean to me, but I hope this little surprise makes you feel even a fraction of the love I carry for you.</p>
+    <p>Forever yours,</p>
+    <p>— Nidhi ❤️</p>
+  </div>
+</div>
+
+<script>
+function show(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n)?.classList.add('active');
+}
+
+function checkPass(){
+  const p0 = document.getElementById("p0");
+  const startPage = document.getElementById("startPage");
+  const passInput = document.getElementById("pass");
+
+  if(passInput.value==="Achidhi"){
+    p0.classList.remove('active');
+    startPage.classList.add('active');
+  } else alert("Wrong password 🙈");
+}
+
+function startSurprise(){
+  show(1);
+}
+
+function blow(){
+  document.getElementById('flame').style.display="none";
+  triggerConfetti();
+  setTimeout(()=>show(3),1500);
+}
+
+function triggerConfetti(){
+  for(let i=0;i<50;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=['#ff5e8a','#ffd700','#00ffff','#ff69b4'][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+/* Countdown */
+const cd=document.getElementById("countdown");
+const bday=new Date("2026-01-19T00:00:00").getTime();
+setInterval(()=>{
+  const d=bday-Date.now();
+  if(d<=0){cd.innerHTML="🎉 It's Your Birthday 🎉";return;}
+  const days=Math.floor(d/86400000);
+  const hrs=Math.floor((d%86400000)/3600000);
+  const min=Math.floor((d%3600000)/60000);
+  const sec=Math.floor((d%60000)/1000);
+  cd.innerHTML=`${days}d ${hrs}h ${min}m ${sec}s left 🎈`;
+},1000);
+</script>
+
+</body>
+</html>
